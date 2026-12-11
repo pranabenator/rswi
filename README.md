@@ -140,7 +140,10 @@ python -m pip install -r requirements.txt
 From the directory containing the application:
 
 ```bash
-python -m streamlit run rswi_interactive_laboratory_v1_9_3.py
+python -m streamlit run rswi_interactive_laboratory_v2_0.py
+
+# Optional local validation
+bash test_rswi
 ```
 
 Streamlit prints a local URL in the terminal and normally opens the application in a browser. Stop the local server with `Ctrl+C`.
@@ -167,7 +170,7 @@ The minimal release for the v1.9.3 interactive laboratory is:
 
 ```text
 rswi/
-├── rswi_interactive_laboratory_v1_9_3.py
+├── rswi_interactive_laboratory_v2_0.py
 ├── requirements.txt
 └── README_v9.md
 ```
@@ -177,7 +180,7 @@ The paper source, bibliography, generated PDF, and auxiliary research materials 
 For a hosted Streamlit deployment, set the deployment's **Main file path** to:
 
 ```text
-rswi_interactive_laboratory_v1_9_3.py
+rswi_interactive_laboratory_v2_0.py
 ```
 
 If an existing deployment is configured for another filename, update that setting when changing the deployed entry point.

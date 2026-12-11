@@ -1,0 +1,11 @@
+# #!/bin/bash
+# python -m py_compile rswi_interactive_laboratory_v2_0.py
+# pytest -v test_rswi_v2_0.py
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+python -m py_compile rswi_interactive_laboratory_v2_0.py
+python -m pytest -v test_rswi_v2_0.py

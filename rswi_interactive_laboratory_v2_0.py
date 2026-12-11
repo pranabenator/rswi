@@ -11,8 +11,8 @@ import streamlit as st
 
 # ---------------------------------------------------------------------------
 # RSWI Interactive Laboratory
-# Equations and terminology follow rswi_revised_1_9.tex.
-# Proposition and section references are aligned to the v1.9 manuscript; the
+# Equations and terminology follow rswi_revised_2_0.tex.
+# Proposition and section references are aligned to the v2.0 manuscript; the
 # application is an illustrative companion, not an independent empirical model.
 # ---------------------------------------------------------------------------
 
@@ -493,11 +493,17 @@ with tabs[0]:
         ["Institution comparison", "Section 4.2; Rules R1–R4; Proposition 4.3; R2 multiplier"],
         ["Funded runway", "Section 4.3; Proposition 4.4; horizon condition"],
         ["RSWI", "Section 5; conditional scenario-probability definition"],
-        ["Liquidity-aware allocation", "Section 4.4; Proposition 4.5; Corollaries 4.6–4.7; Remark 4.8"],
-        ["Contracting supply", "Section 4.5; Proposition 4.9"],
         ["Experiment 1", "Section 6.1–6.2 & 6.4; Table 1; Proposition 6.1 closed-form benchmark"],
         ["Experiment 2", "Section 6.3; Table 2; R1/R2/R4/R5 and headcount comparison"],
     ], columns=["Tab", "Paper claim / equation"]), hide_index=True, use_container_width=True)
+    st.subheader("What this application does not claim")
+    st.write("The distributions are not fitted to historical data. The experiments demonstrate "
+             "internal implications of the stated model, not causal effects, forecasts, or portfolio advice.")
+    st.subheader("Optional local formal verification (Lean 4)")
+    st.write("Core deterministic shortfall, threshold, and funded-runway inequalities can be "
+             "checked locally at zero cost with Lean 4 (RSWI_Formal.lean), alongside the Python "
+             "Monte Carlo and quadrature routines. Deterministic checks complement—rather than "
+             "replace—the Python Monte Carlo and numerical quadrature routines.")
 
 
 with tabs[1]:
@@ -1002,6 +1008,9 @@ with tabs[9]:
       leave less-liquid households unprotected.
     - The liquidity-aware rules presume the planner observes household liquidity. With
       private information, the implementable allocation problem is different.
+    - Zero shortfall yields infinite runway as a zero-outlay boundary convention under a
+      constant-flow approximation, not biological survival or full general-equilibrium dynamics.
+    - Hypotheses H1–H3 are stated for future empirical testing on observed data, not estimated here.
     - The model does not represent health, mortality, informal transfers, violence,
       endogenous prices, or general-equilibrium feedback.
     """)
