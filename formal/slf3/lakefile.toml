@@ -1,0 +1,18 @@
+name = "slf3"
+version = "0.1.0"
+defaultTargets = ["slf3", "RSWI_Formal"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Slf3"
+
+[[lean_lib]]
+name = "RSWI_Formal"
+
+[[lean_exe]]
+name = "slf3"
+root = "Main"
